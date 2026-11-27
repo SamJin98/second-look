@@ -1,0 +1,113 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stage: var(--stage);
+  --color-scope: var(--scope);
+  --color-scope-foreground: var(--scope-foreground);
+  --color-ok: var(--ok);
+  --color-tip: var(--tip);
+  --color-warn: var(--warn);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Neutral gray surround, so color judgments on the photo stay honest. Teal is the only accent. */
+:root {
+  --radius: 0.5rem;
+  --background: #e6e9e9;
+  --foreground: #1b2123;
+  --card: #f4f6f6;
+  --card-foreground: #1b2123;
+  --popover: #ffffff;
+  --popover-foreground: #1b2123;
+  --primary: #0a7c84;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #1b2123;
+  --muted: #dde2e2;
+  --muted-foreground: #586366;
+  --accent: #e3e8e8;
+  --accent-foreground: #1b2123;
+  --destructive: #b23a2c;
+  --border: #cdd3d3;
+  --input: #cdd3d3;
+  --ring: #0a7c84;
+  --stage: #c4c4c4;
+  --scope: #17191a;
+  --scope-foreground: #e9eded;
+  --ok: #2a7a4b;
+  --tip: #9a5b00;
+  --warn: #b23a2c;
+}
+
+.dark {
+  --background: #222526;
+  --foreground: #e9eded;
+  --card: #2a2e2f;
+  --card-foreground: #e9eded;
+  --popover: #33383a;
+  --popover-foreground: #e9eded;
+  --primary: #45c6c1;
+  --primary-foreground: #062b2b;
+  --secondary: #33383a;
+  --secondary-foreground: #e9eded;
+  --muted: #3a4042;
+  --muted-foreground: #9ba6a8;
+  --accent: #363b3d;
+  --accent-foreground: #e9eded;
+  --destructive: #f27f70;
+  --border: #3f4648;
+  --input: #3f4648;
+  --ring: #45c6c1;
+  --stage: #161718;
+  --ok: #6fd09a;
+  --tip: #f0b450;
+  --warn: #f27f70;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+}
