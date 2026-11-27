@@ -72,7 +72,10 @@ export interface Swatch { share: number; rgb: [number, number, number] }
 export interface Horizon { found: boolean; deg?: number; pos?: number; conf?: number; span?: number }
 export interface Subject { x: number; y: number; strong: boolean; box: Box | null }
 export interface Saliency { w: number; h: number; I: Float64Array; tot: number }
+/** The shapes that are suggested on their own. */
 export type CropKey = 'tight' | '4:5' | '1:1' | '16:9' | '9:16'
+/** A shape cropFor can build: the photo's own shape made smaller, or any fixed ratio. */
+export type CropShape = 'tight' | Exclude<AspectKey, 'free' | 'orig'>
 export interface CropSuggestion { key: CropKey; aspect: AspectKey; rect: Rect }
 
 export interface Analysis {
@@ -89,6 +92,9 @@ export interface Analysis {
   sal: Saliency
   crops: CropSuggestion[]
 }
+
+/** The part of the analysis the crop rules read. */
+export type CropInput = Pick<Analysis, 'sal' | 'subject' | 'horizon'>
 
 export type LookReason = 'sunset' | 'duo' | 'aqua' | 'green' | 'mono' | 'mixed'
 export interface Measures {
@@ -119,6 +125,16 @@ export interface PhotoState {
   lookAmt: number
   fix: Partial<Record<FixId, boolean>>
   base: Base | null
+  /** The latest analysis, and the key (anKeyOf) of the frame it was measured on; it is current only while the keys match. */
+  an: Analysis | null
+  anKey: string
+}
+
+/** What the switched-on fixes and the chosen style add to each slider, plus the style's own tints as [hue, amount]. */
+export interface Layers {
+  add: Params
+  shT: [number, number][]
+  hiT: [number, number][]
 }
 
 export interface CropScore { score: number; comp: number; keep: number; clean: number; hz: number | null; hasSubj: boolean }
