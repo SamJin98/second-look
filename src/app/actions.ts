@@ -197,8 +197,8 @@ const systemDark = (): boolean => typeof matchMedia === 'function' && matchMedia
 export function applyTheme(): void {
   state.dark = state.themeChoice ? state.themeChoice === 'dark' : systemDark()
   document.documentElement.classList.toggle('dark', state.dark)
-  /* the browser's bars follow the header's paper once a theme has been chosen; until then the media queries in index.html do */
-  if (state.themeChoice) for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')) m.content = state.dark ? '#1b2a50' : '#f1ece2'
+  /* the browser's bars follow the page's ground once a theme has been chosen; until then the media queries in index.html do */
+  if (state.themeChoice) for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')) m.content = state.dark ? '#121a2e' : '#e2d9c8'
 }
 
 function toggleTheme(): void {

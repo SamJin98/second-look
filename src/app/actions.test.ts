@@ -284,10 +284,10 @@ describe('session', () => {
       expect([state.lang, saved.get('sl-lang'), doc.documentElement.lang, doc.title]).toEqual(['en', 'en', 'en', 'Second Look'])
       actions.toggleTheme()
       expect([state.dark, state.themeChoice, saved.get('sl-theme'), cls.has('dark')]).toEqual([true, 'dark', 'dark', true])
-      expect(bars.map((b) => b.content)).toEqual(['#1b2a50', '#1b2a50']) // the browser's bars take the night header
+      expect(bars.map((b) => b.content)).toEqual(['#121a2e', '#121a2e']) // the browser's bars take the night ground
       actions.toggleTheme()
       expect([state.dark, state.themeChoice, saved.get('sl-theme'), cls.has('dark')]).toEqual([false, 'light', 'light', false])
-      expect(bars.map((b) => b.content)).toEqual(['#f1ece2', '#f1ece2'])
+      expect(bars.map((b) => b.content)).toEqual(['#e2d9c8', '#e2d9c8'])
     } finally { delete g.localStorage; delete g.document }
   })
 })

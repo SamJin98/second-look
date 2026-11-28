@@ -76,13 +76,13 @@
   --stamp: #b4532a;
   --sage: #a6b96c;
   --forest: #1e5141;
-  --impasto: url('./assets/paint/impasto.webp');
-  --grain: url('./assets/paint/grain.webp');
-  --edge-a: url('./assets/paint/edge-a.svg');
-  --edge-b: url('./assets/paint/edge-b.svg');
+  --ground: url('./assets/paint/ground.webp');
+  --paper-tile: url('./assets/paint/paper.webp');
+  --daub: url('./assets/paint/daub.webp');
+  --edge: url('./assets/paint/edge.svg');
   --stroke: url('./assets/paint/stroke.svg');
   --motif: url('./assets/paint/motif.webp');
-  --background: #e6d8b9;
+  --background: #e2d9c8;
   --foreground: #16130f;
   --band: #f1ece2;
   --card: #fbf6ea;
@@ -93,14 +93,15 @@
   --primary-foreground: #fbf6ea;
   --secondary: #fbf6ea;
   --secondary-foreground: #16130f;
-  --muted: #e6d8b9;
+  --muted: #e2d9c8;
   --muted-foreground: #4d524a;
   --accent: #f3e7cf;
   --accent-foreground: #16130f;
   --destructive: #a8431f;
-  --border: #16130f29;
-  --rule-strong: #16130fd9;
-  --input: #16130fd9;
+  /* the rules are the ink at 16% and 85% over the card, mixed here: a see-through line costs more to paint */
+  --border: #d6d2c7;
+  --rule-strong: #38342f;
+  --input: #38342f;
   --ring: #16130f;
   --stage: #c4c4c4;
   --scope: #17191a;
@@ -113,8 +114,8 @@
 /* Night: the same paint on deep navy, drawn in cream. */
 .dark {
   color-scheme: dark;
-  --impasto: url('./assets/paint/impasto-night.webp');
-  --grain: url('./assets/paint/grain-night.webp');
+  --ground: url('./assets/paint/ground-night.webp');
+  --paper-tile: url('./assets/paint/paper-night.webp');
   --background: #121a2e;
   --foreground: #efe8dc;
   --band: #1b2a50;
@@ -131,9 +132,9 @@
   --accent: #26365f;
   --accent-foreground: #efe8dc;
   --destructive: #f39a7b;
-  --border: #f1ebdc29;
-  --rule-strong: #efe8dcb8;
-  --input: #efe8dcb8;
+  --border: #3b4258;
+  --rule-strong: #b2b0b4;
+  --input: #b2b0b4;
   --ring: #efe8dc;
   --stage: #161718;
   --stamp: #d06a3c;
@@ -142,15 +143,11 @@
   --warn: #f39a7b;
 }
 
-/* Thick paint: a tile of brush relief over a flat color. Only for chrome that holds no canvas. */
+/* Thick paint on a small thing: a tile of brush relief over its flat color. The large grounds do not blend:
+   their tiles already carry the color. */
 @utility paint {
-  background-image: var(--impasto);
-  background-size: 640px;
-  background-blend-mode: soft-light;
-}
-@utility grain {
-  background-image: var(--grain);
-  background-size: 256px;
+  background-image: var(--daub);
+  background-size: 160px;
   background-blend-mode: soft-light;
 }
 
@@ -166,9 +163,8 @@
     left: calc(-1 * var(--gutter-l, 0px));
     right: calc(-1 * var(--gutter-r, 0px));
     background-color: var(--band);
-    background-image: var(--grain);
+    background-image: var(--paper-tile);
     background-size: 256px;
-    background-blend-mode: soft-light;
     pointer-events: none;
   }
   &::before {
@@ -178,8 +174,8 @@
   &::after {
     top: calc(100% - 1px);
     height: 11px;
-    -webkit-mask: var(--edge-a) 0 100% / 1200px 100% repeat-x;
-    mask: var(--edge-a) 0 100% / 1200px 100% repeat-x;
+    -webkit-mask: var(--edge) 0 100% / 1200px 100% repeat-x;
+    mask: var(--edge) 0 100% / 1200px 100% repeat-x;
   }
 }
 
@@ -189,7 +185,7 @@
   align-items: center;
   gap: 7px;
   font-size: 0.7rem;
-  font-weight: 620;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   letter-spacing: 0.065em;
   text-transform: uppercase;
@@ -207,8 +203,8 @@
     border-radius: 55% 45% 60% 40% / 60% 50% 50% 40%;
     rotate: -8deg;
     background-color: var(--dab, var(--sun));
-    background-image: var(--impasto);
-    background-size: 120px;
+    background-image: var(--daub);
+    background-size: 80px;
     background-blend-mode: soft-light;
   }
 }
@@ -240,6 +236,12 @@
   &[data-selected]::after {
     opacity: 1;
   }
+  @media (forced-colors: active) {
+    &::after {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
 }
 
 @layer base {
@@ -267,20 +269,26 @@
       scroll-padding-top: calc(max(44svh, 230px) + 16px + env(safe-area-inset-top, 0px));
     }
   }
-  body {
-    @apply bg-background text-foreground font-sans text-sm/normal font-normal antialiased paint;
+  /* Chinese is drawn by the system's fonts, which come in standard weights only: 420 would be matched to Medium
+     on one system and 740 to Black on another. */
+  :root:lang(zh) {
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
   }
-  /* under 900 px the photo sticks over the page with a flat ring of the ground around it: relief would show the ring */
-  @media (width < 900px) {
-    body {
-      @apply grain;
-    }
+  body {
+    @apply bg-background text-foreground font-sans text-sm/normal font-normal antialiased;
+    background-image: var(--ground);
+    background-size: 640px;
   }
   b,
   strong {
-    font-weight: 620;
+    font-weight: var(--font-weight-semibold);
   }
+  /* figures: the narrow cut of the mono face, and no ligatures to look up while a number changes */
   .font-mono {
     font-stretch: 82%;
+    font-variant-ligatures: none;
   }
 }

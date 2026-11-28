@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border leading-[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-default data-disabled:opacity-55 motion-safe:transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border leading-[1.3] font-semibold tracking-[-0.01em] whitespace-nowrap [&:lang(zh)]:tracking-normal outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-default data-disabled:opacity-55 motion-safe:transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "border-foreground bg-foreground text-background",
-        sun: "border-ink bg-sun text-ink paint bg-size-[220px] hover:bg-sun-pale dark:border-sun",
+        sun: "border-ink bg-sun text-ink paint hover:bg-sun-pale dark:border-sun",
         outline: "border-rule-strong bg-secondary text-secondary-foreground hover:bg-accent",
         ghost: "border-rule-strong bg-transparent hover:bg-accent",
         bare: "border-0 bg-transparent font-normal tracking-normal",

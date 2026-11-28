@@ -60,9 +60,9 @@ function Slider({ className, value, min = -100, max = 100, step = 1, track, onVa
     >
       {/* A vertical swipe that starts here scrolls the page. The library sets touch-action: none inline, hence the ! */}
       <SliderControl className="relative flex h-6 w-full cursor-pointer touch-pan-y! items-center px-2 max-desk:h-8 data-disabled:cursor-default">
-        <span aria-hidden="true" className={cn("absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-full", track ? cn("h-[7px] border border-rule-strong", TRACKS[track]) : "h-0.5 bg-rule-strong")}>
+        <span aria-hidden="true" className={cn("absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-full", track ? cn("h-[7px] border border-rule-strong", TRACKS[track]) : "h-0.5 bg-rule-strong forced-color-adjust-none forced-colors:bg-[CanvasText]")}>
           {!track && (
-            <span className="absolute -inset-y-[1.5px] rounded-full bg-primary" style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }} />
+            <span className="absolute -inset-y-[1.5px] rounded-full bg-primary forced-colors:bg-[Highlight]" style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }} />
           )}
         </span>
         {/* the thumb travels between the rail's ends without overhanging them, like a native range input */}

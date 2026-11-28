@@ -17,7 +17,7 @@ function TooltipContent({ className, ...props }: React.ComponentProps<typeof Con
   return (
     <Content
       className={cn(
-        "rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background data-closed:opacity-0 motion-safe:transition-opacity",
+        "rounded-full border border-[#afaba3] bg-foreground px-3 py-1 text-xs font-semibold text-background dark:border-foreground data-closed:opacity-0 motion-safe:transition-opacity",
         className as string
       )}
       {...props}

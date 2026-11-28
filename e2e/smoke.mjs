@@ -246,7 +246,7 @@ try {
   /* ---------- day / night ---------- */
   console.log('theme')
   const bg = () => st(page, () => [document.documentElement.classList.contains('dark'), getComputedStyle(document.body).backgroundColor, getComputedStyle(document.documentElement).colorScheme])
-  eq('the page starts in the light theme of the system', await bg(), [false, 'rgb(230, 216, 185)', 'light'])
+  eq('the page starts in the light theme of the system', await bg(), [false, 'rgb(226, 217, 200)', 'light'])
   await page.getByRole('button', { name: '切换日间/夜间' }).click()
   eq('the day/night button switches to the dark theme', await bg(), [true, 'rgb(18, 26, 46)', 'dark'])
   eq('the choice is remembered', await st(page, () => localStorage.getItem('sl-theme')), 'dark')

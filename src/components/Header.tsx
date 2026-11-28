@@ -20,12 +20,13 @@ const Moon = () => (
 
 const EDITS: readonly Topic[] = ['crop', 'adjust']
 
-/* its own component: the size follows the crop box while it is dragged, and nothing else in the header does */
+/* its own component: the size follows the crop box while it is dragged, and nothing else in the header does.
+   Its own layer too, so a new number is not painted together with the paper under it. */
 function Sizes() {
   const { ph } = useT(EDITS)
   if (!ph) return null
   const size = outSize(ph.w, ph.h, ph.angle, ph.crop)
-  return <span data-testid="sizes">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
+  return <span data-testid="sizes" className="will-change-transform">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
 }
 
 export function Header() {
@@ -36,14 +37,14 @@ export function Header() {
   return (
     <header className="band mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 [grid-area:bar] max-desk:gap-x-3 max-desk:py-2">
       <div className="flex items-baseline gap-2 whitespace-nowrap [--dab:var(--sun)]">
-        <span className="dab flex items-center gap-2 text-[23px] leading-none font-bold tracking-[-0.032em] before:h-[15px]! before:w-[17px]! max-desk:text-[21px] max-[380px]:before:hidden">Second Look</span>
+        <span className="dab flex items-center gap-2 text-[23px] leading-none font-[740] tracking-[-0.032em] before:h-[15px]! before:w-[17px]! max-desk:text-[21px] max-[380px]:before:hidden">Second Look</span>
         {app.lang === 'zh' && <span className="font-semibold text-muted-foreground">第二眼</span>}
       </div>
       {/* the name gives way, the sizes stay */}
       <div className="flex min-w-0 flex-[1_1_160px] items-baseline overflow-hidden font-mono text-[11px] whitespace-nowrap text-muted-foreground tabular-nums max-desk:order-3 max-desk:basis-full">
         {ph && (
           <>
-            <b title={name} className="mr-2.5 min-w-0 overflow-hidden font-sans text-[13px] font-semibold text-ellipsis text-foreground">{name}</b>
+            <b title={name} className="mr-2.5 min-w-0 overflow-hidden font-sans text-[13px] font-semibold font-stretch-normal text-ellipsis text-foreground">{name}</b>
             <Sizes />
           </>
         )}
@@ -64,7 +65,7 @@ export function Header() {
             {s?.which === 'all' ? t('busyN', { i: s.i, n: s.n }) : t('saveAll')}
           </Button>
         )}
-        <Button variant="sun" disabled={busy} focusableWhenDisabled onClick={() => { void actions.save() }}>
+        <Button variant="default" disabled={busy} focusableWhenDisabled onClick={() => { void actions.save() }}>
           {s?.which === 'one' && s.p > 0 ? t('busy', { p: s.p }) : t('save')}
         </Button>
       </div>

@@ -14,7 +14,7 @@ export function Scope() {
   React.useEffect(() => (ref.current ? attachHist(ref.current) : undefined), [])
   const clip = app.clip, hi = clip?.hi ?? 0, lo = clip?.lo ?? 0, hot = 'text-[#f39a7b]'
   return (
-    <div className="flex-none bg-scope px-2.5 pt-2 pb-1.5">
+    <div className="flex-none rounded-t-[9px] bg-scope px-2.5 pt-2 pb-1.5">
       <canvas ref={ref} width={640} height={152} role="img" aria-label={t('a.hist')} className="block h-[76px] w-full" />
       <div className="mt-[3px] flex min-h-[18px] justify-between font-mono text-[11px] text-[#aaadad] tabular-nums [&:lang(zh)]:text-xs">
         <span className={cn(lo > 0.004 && hot)}>{clip && (lo > 0.004 ? t('hist.loClip', { p: p1(lo) }) : t('hist.lo'))}</span>

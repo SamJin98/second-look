@@ -40,20 +40,28 @@ The page opens on Moraine Lake in Banff National Park: [Moraine Lake 17092005.jp
 
 ## Stack
 
-Vite, React 19, TypeScript and Tailwind CSS v4, laid out the shadcn/ui way: theme tokens in `src/index.css`, small styled wrappers in `src/components/ui`. Interactive behaviour (tabs, switches, sliders, segmented controls, toggles, tooltips, toasts, the collapsible, the dialog, the file input, meters) comes from [UI SDK](https://ui-sdk.dev) (`@ui-sdk/react`), which ships unstyled, accessible components. Fonts are self-hosted through Fontsource. Tests run on Vitest; the end-to-end test drives headless Chromium with Playwright.
+Vite, React 19, TypeScript and Tailwind CSS v4, laid out the shadcn/ui way: theme tokens in `src/index.css`, small styled wrappers in `src/components/ui`. Interactive behaviour (tabs, switches, sliders, segmented controls, toggles, tooltips, toasts, the collapsible, the dialog, the file input, meters) comes from [UI SDK](https://ui-sdk.dev) (`@ui-sdk/react`), which ships unstyled, accessible components. Tests run on Vitest; the end-to-end test drives headless Chromium with Playwright.
 
 Where the original page and the library's defaults disagree, the wrappers keep the original: Enter presses a switch or a chip as Space does, Page Up and Page Down move a slider a tenth of its range and Shift does not change an arrow key, a vertical swipe that starts on a slider scrolls the page, and a status message keeps its time while the window is inactive and is not a tab stop. Two things follow the library instead: the tab list and the chip rows are one tab stop each and move with the arrow keys. The crop box is drawn and dragged on the canvas by the app, not by UI SDK's Image Cropper: that component crops an `<img>` in whole pixels with quarter turns, and this box sits on a photo straightened by any angle, with guides, a marked subject and the original page's drag rules.
+
+The interface is painted: warm paper and near-black ink by day, deep navy and cream by night, with forest green (sage at night) for what is chosen and sun yellow for the next step, which is Fix all, then Save. The mat around the photo and the ground of the histogram stay neutral gray with nothing laid over them, so the photo is judged on honest ground; no texture is ever blended over a canvas.
+
+- **Fonts**: Figtree for text and headings, Martian Mono for figures, both variable and self-hosted through Fontsource. Chinese falls back to the system's fonts and is not tracked or upper-cased.
+- **Textures**: `src/assets/paint/` holds a 640 px tile of brush relief (one for day, one for night), a 256 px tile of paper grain (the same), the brushed edge under the header, the brush mark under the chosen tab and the small sun over a hill of the empty stage. The tiles are mid gray where the paint is flat and are laid over a flat color with `background-blend-mode: soft-light`. Relief is on the page ground from 900 px up; below that the page is one scrolling surface and the ground stays flat, so a slider does not repaint a texture.
+- **Regenerating them**: `python3 tools/make-textures.py` (numpy and Pillow) draws every file from a fixed seed and prints sizes and a seam check. Nothing in that folder is edited by hand.
 
 ## Project structure
 
 ```
 index.html            the page shell
 public/sample.jpg     the sample photo, unmodified
+public/favicon.svg    the tab icon
 src/
   main.tsx            starts the app layer, then React
   App.tsx             the layout: photo and film strip on the left, a 352 px panel on the right;
                       one column with a sticky photo under 900 px
-  index.css           Tailwind theme: the palette as shadcn tokens, light and dark
+  index.css           Tailwind theme: the palette as shadcn tokens, morning and night, and the paint utilities
+  assets/paint/       generated textures, edges and the empty-state motif
   engine/             the rules, with no DOM: color pipeline, geometry, crop rules, pixel analysis,
                       fix rules, zip. Proven against the original page by parity tests
   i18n/               the Chinese and English tables and tr()
@@ -72,6 +80,7 @@ e2e/smoke.mjs         end-to-end smoke test
 legacy/               the original single-file page and the reference engine cut from it,
                       kept as the specification for the parity tests
 tools/make-oracle.py  regenerates legacy/oracle.cjs from legacy/index.html
+tools/make-textures.py  paints src/assets/paint/ from a fixed seed
 ```
 
 Photos are plain objects that own their canvases and are changed in place; components re-render when the store's version is bumped. A drag bumps with a topic (`crop`, `adjust`, `clip`), and only the components that show it render: the size in the header and the score while the crop box moves, the open panel while a slider moves. Canvases are drawn by the app layer and only placed by React. `window.__secondLook = { state, actions }` gives tests read access to the session and the action functions.

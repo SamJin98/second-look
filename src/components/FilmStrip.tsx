@@ -29,7 +29,7 @@ export function FilmStrip() {
           <span>{t('add')}</span>
         </span>
       </FileInputTrigger>
-      <div ref={box} className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-[3px] [scrollbar-width:thin]">
+      <div ref={box} className="-m-0.5 flex min-w-0 flex-1 gap-2 overflow-x-auto p-[5px] [scrollbar-width:thin]">
         {app.photos.map((ph, i) => {
           const name = ph.sample ? t('sampleName') : ph.name
           return (
@@ -42,7 +42,7 @@ export function FilmStrip() {
               aria-current={i === app.cur}
               aria-busy={ph.busy || undefined}
               onClick={() => { void actions.select(i) }}
-              className="relative h-16 w-[86px] flex-none overflow-hidden rounded-[6px] bg-stage outline-2 outline-offset-1 outline-solid outline-transparent focus-visible:ring-0 focus-visible:outline-foreground aria-busy:opacity-55 aria-[current=true]:outline-primary aria-[current=true]:focus-visible:outline-foreground motion-safe:transition-[outline-color]"
+              className="relative h-16 w-[86px] flex-none overflow-hidden rounded-[6px] bg-stage outline-2 outline-offset-1 outline-solid outline-transparent focus-visible:ring-0 focus-visible:outline-foreground aria-busy:opacity-55 aria-[current=true]:outline-primary aria-[current=true]:focus-visible:outline-4 aria-[current=true]:focus-visible:outline-foreground motion-safe:transition-[outline-color]"
             >
               <CanvasHost canvas={ph.thumb} className="block size-full [&>canvas]:block [&>canvas]:size-full" />
               {ph.sample && <span className="absolute bottom-[3px] left-[3px] rounded-full bg-ink px-[6px] text-[10px] leading-normal font-semibold text-paper">{t('sample')}</span>}

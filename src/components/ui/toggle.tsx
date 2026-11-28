@@ -10,7 +10,7 @@ function Tile({ className, label, star, children, ...props }: Omit<React.Compone
       className={cn("group relative flex cursor-pointer flex-col items-stretch gap-[3px] border-0 bg-transparent p-0 text-center outline-none", className as string)}
       {...props}
     >
-      <span className="grid aspect-4/3 w-full place-items-center overflow-hidden rounded-[6px] bg-stage outline-2 outline-offset-2 outline-transparent group-focus-visible:outline-foreground group-data-pressed:outline-primary group-data-pressed:group-focus-visible:outline-foreground motion-safe:transition-[outline-color]">
+      <span className="grid aspect-4/3 w-full place-items-center overflow-hidden rounded-[6px] bg-stage outline-2 outline-offset-2 outline-transparent group-focus-visible:outline-foreground group-data-pressed:outline-primary group-data-pressed:group-focus-visible:outline-4 group-data-pressed:group-focus-visible:outline-foreground motion-safe:transition-[outline-color]">
         {children}
       </span>
       <span className="text-xs group-data-pressed:font-bold group-data-pressed:text-primary">{label}</span>

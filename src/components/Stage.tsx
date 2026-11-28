@@ -55,7 +55,7 @@ export function Stage() {
         size="none"
         {...hold}
         className={cn(
-          'absolute bottom-2.5 left-2.5 touch-none rounded-full px-3.5 py-1.5 leading-normal [-webkit-touch-callout:none] border border-paper/70 font-semibold tracking-[-0.01em] focus-visible:ring-foreground focus-visible:ring-offset-stage active:bg-paper active:text-ink',
+          'absolute bottom-2.5 left-2.5 touch-none rounded-full px-3.5 py-1.5 leading-normal [-webkit-touch-callout:none] border border-[#afaba3] font-semibold tracking-[-0.01em] [&:lang(zh)]:tracking-normal focus-visible:ring-foreground focus-visible:ring-offset-stage active:bg-paper active:text-ink',
           app.compare ? 'bg-paper text-ink' : 'bg-ink text-paper',
           crop && 'hidden',
         )}
@@ -85,7 +85,7 @@ export function Stage() {
         <FileInputDropzone
           target="document"
           pasteTarget="document"
-          className="pointer-events-none absolute inset-2 hidden place-items-center rounded-lg border-2 border-dashed border-foreground bg-stage/85 text-base font-bold data-dragging:grid"
+          className={cn('pointer-events-none absolute inset-2 hidden place-items-center rounded-lg border-2 border-dashed border-foreground text-base font-bold data-dragging:grid', app.photos.length ? 'bg-stage/85' : 'bg-stage')}
         >
           {t('drop')}
         </FileInputDropzone>
