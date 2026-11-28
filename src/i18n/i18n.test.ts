@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { STRINGS, detectLang, tr } from './index'
 import type { Key } from './index'
 import { en, zh } from './strings'
+import { enExtra, zhExtra } from './extra'
 import html from '../../legacy/index.html?raw'
 
 /* The original tables and lookup, taken from the legacy page itself. */
@@ -19,7 +20,7 @@ function legacyLang(saved: string | null, navLang: string | undefined): string {
 }
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
-const keys = Object.keys(zh) as Key[]
+const keys = Object.keys(zh) as (keyof typeof zh)[]
 
 describe('string tables', () => {
   it('found the original tables', () => {
@@ -47,10 +48,23 @@ describe('string tables', () => {
   it('never repeat a placeholder within one string, since only the first would be filled', () => {
     for (const k of keys) for (const s of [zh[k], en[k]]) expect(new Set(placeholders(s)).size, k).toBe(placeholders(s).length)
   })
-  it('are exposed by language', () => {
-    expect(STRINGS.zh).toBe(zh)
-    expect(STRINGS.en).toBe(en)
+  it('are exposed by language, with the new text after the original', () => {
+    expect(STRINGS.zh).toEqual({ ...zh, ...zhExtra })
+    expect(STRINGS.en).toEqual({ ...en, ...enExtra })
+    expect(Object.keys(STRINGS.zh).slice(0, keys.length)).toEqual(keys)
     expect(Object.keys(STRINGS)).toEqual(['zh', 'en'])
+  })
+  it('add new text in both languages without replacing any original key', () => {
+    const extra = Object.keys(zhExtra) as (keyof typeof zhExtra)[]
+    expect(Object.keys(enExtra).sort()).toEqual([...extra].sort())
+    for (const k of extra) {
+      expect(keys as string[], k).not.toContain(k)
+      expect(zhExtra[k].length, k).toBeGreaterThan(0)
+      expect(enExtra[k].length, k).toBeGreaterThan(0)
+      expect(placeholders(enExtra[k]), k).toEqual(placeholders(zhExtra[k]))
+      expect(tr('zh', k)).toBe(zhExtra[k])
+      expect(tr('en', k)).toBe(enExtra[k])
+    }
   })
 })
 

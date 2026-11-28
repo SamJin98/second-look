@@ -9,6 +9,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  /* one column with a sticky photo below this, two columns from here up */
+  --breakpoint-desk: 900px;
+  /* text sizes do not bring their own line height: everything sits on the body's 1.5 */
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.5;
+  --text-base--line-height: 1.5;
+}
+
 @theme inline {
   --font-sans: 'Geist Variable', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -45,6 +54,7 @@
 
 /* Neutral gray surround, so color judgments on the photo stay honest. Teal is the only accent. */
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
   --background: #e6e9e9;
   --foreground: #1b2123;
@@ -102,12 +112,28 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
   html,
   body,
   #root {
     height: 100%;
   }
+  @media (width < 900px) {
+    html,
+    body,
+    #root {
+      height: auto;
+    }
+    /* the photo sticks to the top of the page: a control scrolled to for focus must stop below it, not under it */
+    html {
+      scroll-padding-top: calc(max(44svh, 230px) + 16px + env(safe-area-inset-top, 0px));
+    }
+  }
   body {
-    @apply bg-background text-foreground font-sans text-sm antialiased;
+    @apply bg-background text-foreground font-sans text-sm/normal antialiased;
   }
 }

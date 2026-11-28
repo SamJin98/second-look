@@ -9,16 +9,17 @@ import {
 import { cn } from "@/lib/utils"
 
 const TRACKS = {
-  temp: "bg-[linear-gradient(to_right,#4f8fe6,#b9bcbc,#e8a53a)]",
-  tint: "bg-[linear-gradient(to_right,#46b76a,#b9bcbc,#cf5fc0)]",
-  hue: "bg-[linear-gradient(to_right,#e05555,#d8c043,#4fbf6a,#43c4cf,#4f6fe6,#c455d8,#e05555)]",
-  aqua: "bg-[linear-gradient(to_right,#5a6fe0,#3f9fe0,#2fc4b8)]",
+  "t-temp": "bg-[linear-gradient(to_right,#4f8fe6,#b9bcbc,#e8a53a)]",
+  "t-tint": "bg-[linear-gradient(to_right,#46b76a,#b9bcbc,#cf5fc0)]",
+  "t-hue": "bg-[linear-gradient(to_right,#e05555,#d8c043,#4fbf6a,#43c4cf,#4f6fe6,#c455d8,#e05555)]",
+  "t-aqua": "bg-[linear-gradient(to_right,#5a6fe0,#3f9fe0,#2fc4b8)]",
 } as const
 
-type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive>, "value" | "defaultValue" | "onValueChange" | "onValueCommit"> & {
+type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive>, "value" | "defaultValue" | "onValueChange" | "onValueCommit" | "largeStep"> & {
   value: number
   min?: number
   max?: number
+  step?: number
   /** A color scale drawn on the rail instead of the fill. */
   track?: keyof typeof TRACKS
   onValueChange?: (value: number) => void
@@ -29,33 +30,43 @@ type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive>, "value" | 
   "aria-labelledby"?: string
 }
 
-/* The fill runs from zero to the value, so a slider that goes both ways fills out from its middle. */
-function Slider({ className, value, min = -100, max = 100, track, onValueChange, onValueCommit, onReset, ...props }: SliderProps) {
+/* The fill runs from zero to the value, so a slider that goes both ways fills out from its middle. Keys and touch
+   follow the range input of the original page: see largeStep, the Shift key and touch-pan-y below. */
+function Slider({ className, value, min = -100, max = 100, step = 1, track, onValueChange, onValueCommit, onReset, ...props }: SliderProps) {
   const label = props["aria-label"], labelledby = props["aria-labelledby"]
+  const shown = Math.min(max, Math.max(min, value))
   const pct = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min)) * 100
   const zero = pct(min < 0 ? 0 : min), at = pct(value)
   return (
     <SliderPrimitive
-      value={Math.min(max, Math.max(min, value))}
+      value={shown}
       min={min}
       max={max}
-      onValueChange={(v) => onValueChange?.(v as number)}
+      step={step}
+      largeStep={Math.max(step, (max - min) / 10)}
+      onValueChange={(v, details) => {
+        /* a range input moves one step for an arrow key, with or without Shift; the library would move a large step */
+        let next = v as number
+        const e = details.reason === "step-key" ? details.event : undefined
+        if (e?.shiftKey && e.key.startsWith("Arrow")) next = Math.min(max, Math.max(min, +(shown + Math.sign(next - shown) * step).toFixed(6)))
+        onValueChange?.(next)
+      }}
       onValueCommit={(v) => onValueCommit?.(v as number)}
       onDoubleClick={onReset}
-      className={cn("relative flex w-full touch-none items-center select-none data-disabled:opacity-40", className as string)}
+      className={cn("relative flex w-full touch-pan-y items-center select-none data-disabled:opacity-40", className as string)}
       {...props}
       aria-label={undefined}
       aria-labelledby={undefined}
     >
-      <SliderControl className="flex h-6 w-full cursor-pointer items-center max-md:h-8 data-disabled:cursor-default">
-        <SliderTrack className={cn("relative h-[3px] w-full rounded-full", track ? TRACKS[track] : "bg-border")}>
+      {/* A vertical swipe that starts here scrolls the page. The library sets touch-action: none inline, hence the ! */}
+      <SliderControl className="relative flex h-6 w-full cursor-pointer touch-pan-y! items-center px-[7px] max-desk:h-8 data-disabled:cursor-default">
+        <span aria-hidden="true" className={cn("absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-[2px]", track ? TRACKS[track] : "bg-border")}>
           {!track && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-0 rounded-full bg-primary"
-              style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }}
-            />
+            <span className="absolute inset-y-0 rounded-[2px] bg-primary" style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }} />
           )}
+        </span>
+        {/* the thumb travels between the rail's ends without overhanging them, like a native range input */}
+        <SliderTrack className="relative h-[3px] flex-1">
           <SliderThumb
             aria-label={label}
             aria-labelledby={labelledby}

@@ -1,9 +1,10 @@
+import { enExtra, zhExtra } from './extra'
 import { en, zh } from './strings'
 
 export type Lang = 'zh' | 'en'
-export type Key = keyof typeof zh
+export type Key = keyof typeof zh | keyof typeof zhExtra
 
-export const STRINGS: Record<Lang, Record<Key, string>> = { zh, en }
+export const STRINGS: Record<Lang, Record<Key, string>> = { zh: { ...zh, ...zhExtra }, en: { ...en, ...enExtra } }
 
 /* Only the first occurrence of each {name} is replaced, and the value goes through String.replace
    as a replacement string, as in the original page. */

@@ -5,19 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border text-sm font-medium whitespace-nowrap transition-colors outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:opacity-55 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border leading-[1.3] font-normal whitespace-nowrap outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-default data-disabled:opacity-55 motion-safe:transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "border-primary bg-primary font-semibold text-primary-foreground hover:bg-primary/90",
+        default: "border-primary bg-primary font-semibold text-primary-foreground",
         outline: "border-border bg-secondary text-secondary-foreground hover:border-muted-foreground",
-        ghost: "border-transparent hover:bg-accent hover:text-accent-foreground",
-        chip: "rounded-full border-border bg-transparent font-normal hover:border-muted-foreground",
+        ghost: "border-border bg-transparent hover:border-muted-foreground",
+        bare: "border-0 bg-transparent",
       },
       size: {
-        default: "h-8.5 px-3.5",
-        sm: "h-7 px-2.5 text-[0.8125rem]",
-        icon: "size-8.5 border-border",
+        default: "px-3.5 py-1.5",
+        sm: "px-2.5 py-[3px] text-[13px]",
+        icon: "size-[34px] p-0 text-[13px] font-semibold [&_svg]:size-[17px]",
+        none: "",
       },
     },
     defaultVariants: { variant: "outline", size: "default" },

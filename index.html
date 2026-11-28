@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Second Look / 第二眼: a second opinion on your photos. Runs in the browser, uploads nothing, uses no model. Suggests fixes for exposure, haze, color cast and tilt by fixed rules, then lets you pick a style and a crop." />
     <title>Second Look</title>
+    <!-- The theme before the first paint: the same choice src/app/actions.ts applyTheme() makes once the app starts. -->
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('sl-theme') } catch (e) {}
+        var dark = saved === 'dark' || (saved !== 'light' && typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
