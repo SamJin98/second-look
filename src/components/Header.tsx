@@ -21,12 +21,12 @@ const Moon = () => (
 const EDITS: readonly Topic[] = ['crop', 'adjust']
 
 /* its own component: the size follows the crop box while it is dragged, and nothing else in the header does.
-   Its own layer too, so a new number is not painted together with the paper under it. */
+   In one column it is its own layer too: there it sits on the band's brushed edge, which would be painted again with every number. */
 function Sizes() {
   const { ph } = useT(EDITS)
   if (!ph) return null
   const size = outSize(ph.w, ph.h, ph.angle, ph.crop)
-  return <span data-testid="sizes" className="will-change-transform">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
+  return <span data-testid="sizes" className="max-desk:will-change-transform">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
 }
 
 export function Header() {

@@ -166,6 +166,9 @@
     background-image: var(--paper-tile);
     background-size: 256px;
     pointer-events: none;
+    @media (forced-colors: active) {
+      background-image: none;
+    }
   }
   &::before {
     top: 0;
@@ -281,6 +284,12 @@
     @apply bg-background text-foreground font-sans text-sm/normal font-normal antialiased;
     background-image: var(--ground);
     background-size: 640px;
+  }
+  /* the tiles carry their own color, which a forced palette cannot replace */
+  @media (forced-colors: active) {
+    body {
+      background-image: none;
+    }
   }
   b,
   strong {
