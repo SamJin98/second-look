@@ -270,7 +270,8 @@ describe('session', () => {
     const saved = new Map<string, string>(), cls = new Set<string>()
     const g = globalThis as Record<string, unknown>
     g.localStorage = { getItem: (k: string) => saved.get(k) ?? null, setItem: (k: string, v: string) => { saved.set(k, v) } }
-    g.document = { title: '', documentElement: { lang: '', classList: { toggle: (c: string, on: boolean) => { if (on) cls.add(c); else cls.delete(c) } } } }
+    const bars = [{ content: '' }, { content: '' }]
+    g.document = { title: '', querySelectorAll: () => bars, documentElement: { lang: '', classList: { toggle: (c: string, on: boolean) => { if (on) cls.add(c); else cls.delete(c) } } } }
     const doc = g.document as { title: string; documentElement: { lang: string } }
     try {
       actions.toggleLang()
@@ -283,8 +284,10 @@ describe('session', () => {
       expect([state.lang, saved.get('sl-lang'), doc.documentElement.lang, doc.title]).toEqual(['en', 'en', 'en', 'Second Look'])
       actions.toggleTheme()
       expect([state.dark, state.themeChoice, saved.get('sl-theme'), cls.has('dark')]).toEqual([true, 'dark', 'dark', true])
+      expect(bars.map((b) => b.content)).toEqual(['#1b2a50', '#1b2a50']) // the browser's bars take the night header
       actions.toggleTheme()
       expect([state.dark, state.themeChoice, saved.get('sl-theme'), cls.has('dark')]).toEqual([false, 'light', 'light', false])
+      expect(bars.map((b) => b.content)).toEqual(['#f1ece2', '#f1ece2'])
     } finally { delete g.localStorage; delete g.document }
   })
 })

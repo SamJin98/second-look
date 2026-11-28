@@ -13,7 +13,7 @@ export const SliderRow = React.memo(function SliderRow({ label, text, scope, ...
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2">
       <span id={id} className="text-[13px]">{label}</span>
-      <span aria-hidden="true" data-slot="readout" className="min-w-[4ch] text-right font-mono text-xs text-muted-foreground tabular-nums">{text}</span>
+      <span aria-hidden="true" data-slot="readout" className="min-w-[4ch] text-right font-mono text-[11px] text-muted-foreground tabular-nums">{text}</span>
       <Slider className="col-span-2" aria-labelledby={scope ? `${scope} ${id}` : id} format={text ? () => text : undefined} {...props} />
     </div>
   )

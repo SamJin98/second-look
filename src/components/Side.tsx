@@ -20,7 +20,7 @@ function Pane({ value, children }: { value: Tab; children: React.ReactNode }) {
 export function Side() {
   const { app, t } = useT(SHELL)
   return (
-    <aside className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card [grid-area:side] max-desk:mt-3 max-desk:overflow-visible">
+    <aside className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-rule-strong bg-card [grid-area:side] max-desk:mt-3 max-desk:overflow-visible">
       <Scope />
       <Tabs controller={tools} value={app.tab} onValueChange={(v) => { if (v) actions.setTab(v as Tab) }}>
         <TabsList aria-label={t('a.tabs')}>

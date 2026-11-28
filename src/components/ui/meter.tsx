@@ -11,10 +11,10 @@ const ScoreMeter = React.memo(function ScoreMeter({ label, value }: Props) {
   return (
     <Root value={pct} min={0} max={100} getValueLabel={() => (value === null ? "—" : String(pct))} className="contents">
       <MeterLabel>{label}</MeterLabel>
-      <MeterTrack className="h-[5px] overflow-hidden rounded-[3px] bg-border">
-        <MeterIndicator className="block h-full rounded-[3px] bg-primary" />
+      <MeterTrack className="h-2 overflow-hidden rounded-full border border-rule-strong">
+        <MeterIndicator className="block h-full bg-primary" />
       </MeterTrack>
-      <span aria-hidden="true" className="text-right font-mono text-xs text-muted-foreground tabular-nums">
+      <span aria-hidden="true" className="text-right font-mono text-[11px] text-muted-foreground tabular-nums">
         {value === null ? "—" : pct}
       </span>
     </Root>

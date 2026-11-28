@@ -8,14 +8,14 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
 }
 
 function TabsList({ className, ...props }: React.ComponentProps<typeof List>) {
-  return <List className={cn("grid flex-none auto-cols-fr grid-flow-col border-b border-border", className as string)} {...props} />
+  return <List className={cn("grid flex-none auto-cols-fr grid-flow-col border-b border-rule-strong", className as string)} {...props} />
 }
 
 function TabsTab({ className, ...props }: React.ComponentProps<typeof Tab>) {
   return (
     <Tab
       className={cn(
-        "-mb-px cursor-pointer border-b-2 border-transparent px-1 py-2.5 font-semibold text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[selected]:border-primary data-[selected]:text-foreground motion-safe:transition-colors",
+        "brush cursor-pointer px-1 pt-2.5 pb-3 font-semibold text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[selected]:font-bold data-[selected]:text-foreground motion-safe:transition-colors",
         className as string
       )}
       {...props}

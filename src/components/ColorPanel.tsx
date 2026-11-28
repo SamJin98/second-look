@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Fold } from '@/components/ui/collapsible'
 import { Tile } from '@/components/ui/toggle'
 import { CanvasHost } from './CanvasHost'
-import { Foot, Group, Heading, Tiles } from './parts'
+import { DABS, Foot, Group, Heading, Tiles } from './parts'
 import { SliderRow } from './SliderRow'
 import { useT } from './t'
 
@@ -68,13 +68,13 @@ export function ColorPanel() {
         />
       </Group>
       <div className="flex flex-col gap-4">
-        {GROUPS.map((g) => {
+        {GROUPS.map((g, i) => {
           /* Saturation, Hue and Brightness under Sky and water are named with their heading */
           const head = ids + g.title, scope = g.title === 'g.blues' ? head : undefined
           const rows = g.items.map((it) => <Param key={it.key} ph={ph} item={it} label={t(('s.' + it.key) as Key)} scope={scope} />)
           return g.fold
             ? <Fold key={g.title} title={t(g.title as Key)} open={app.splitOpen} onOpenChange={actions.setSplitOpen}>{rows}</Fold>
-            : <Group key={g.title}><Heading id={head}>{t(g.title as Key)}</Heading>{rows}</Group>
+            : <Group key={g.title}><Heading id={head} className={DABS[(i + 1) % DABS.length]}>{t(g.title as Key)}</Heading>{rows}</Group>
         })}
       </div>
       <Foot>

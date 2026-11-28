@@ -18,12 +18,12 @@ function Switch({ className, controller, onKeyDown, ...props }: React.ComponentP
           if (e.key === "Enter" && !props.readOnly) ctl.toggle({ reason: "press", event: e.nativeEvent })
         }}
         className={cn(
-          "relative inline-flex h-[22px] w-[38px] shrink-0 cursor-pointer items-center rounded-full bg-border shadow-[inset_0_0_0_1.5px_var(--muted-foreground)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card data-checked:bg-primary data-checked:shadow-none data-disabled:cursor-default data-disabled:opacity-50 motion-safe:transition-colors",
+          "relative inline-flex h-[22px] w-[38px] shrink-0 cursor-pointer items-center rounded-full bg-transparent shadow-[inset_0_0_0_1.5px_var(--rule-strong)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card data-checked:bg-primary data-disabled:cursor-default data-disabled:opacity-50 motion-safe:transition-colors",
           className as string
         )}
         {...props}
       >
-        <SwitchThumb className="pointer-events-none block size-[18px] translate-x-0.5 rounded-full bg-muted-foreground transition-transform data-checked:translate-x-[18px] data-checked:bg-secondary rtl:-translate-x-0.5 rtl:data-checked:-translate-x-[18px] motion-reduce:transition-none" />
+        <SwitchThumb className="pointer-events-none block size-[18px] translate-x-0.5 rounded-full bg-foreground scale-[0.78] transition-transform data-checked:translate-x-[18px] data-checked:bg-card rtl:-translate-x-0.5 rtl:data-checked:-translate-x-[18px] motion-reduce:transition-none" />
       </SwitchPrimitive>
     </span>
   )

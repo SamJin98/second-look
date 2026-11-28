@@ -13,7 +13,7 @@ export function Sheet() {
       <DialogContent initialFocus="#sheet-close">
         {app.sheet && <img src={app.sheet.url} alt={app.sheet.name} className="max-h-[55vh] max-w-full rounded-[4px] bg-stage object-contain" />}
         <DialogTitle className="m-0 text-sm font-normal">{t('sheet.hint')}</DialogTitle>
-        <DialogClose id="sheet-close" render={<Button />}>{t('close')}</DialogClose>
+        <DialogClose id="sheet-close" render={<Button variant="default" />}>{t('close')}</DialogClose>
       </DialogContent>
     </Dialog>
   )

@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Second Look / 第二眼: a second opinion on your photos. Runs in the browser, uploads nothing, uses no model. Suggests fixes for exposure, haze, color cast and tilt by fixed rules, then lets you pick a style and a crop." />
+    <!-- The browser's own bars take the paper of the header: morning, and night. -->
+    <meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b2a50" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Second Look</title>
+    <!-- The ground before the style sheet arrives. -->
+    <style>
+      html { background: #e6d8b9 }
+      html.dark { background: #121a2e }
+    </style>
     <!-- The theme before the first paint: the same choice src/app/actions.ts applyTheme() makes once the app starts. -->
     <script>
       (function () {
@@ -12,6 +21,8 @@
         try { saved = localStorage.getItem('sl-theme') } catch (e) {}
         var dark = saved === 'dark' || (saved !== 'light' && typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches)
         if (dark) document.documentElement.classList.add('dark')
+        var bars = document.querySelectorAll('meta[name=theme-color]')
+        if (saved === 'dark' || saved === 'light') for (var i = 0; i < bars.length; i++) bars[i].content = dark ? '#1b2a50' : '#f1ece2'
       })()
     </script>
   </head>

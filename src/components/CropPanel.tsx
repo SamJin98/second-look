@@ -9,7 +9,7 @@ import { ScoreMeter } from '@/components/ui/meter'
 import { Segmented, SegmentedItem } from '@/components/ui/segmented'
 import { Tile } from '@/components/ui/toggle'
 import { CanvasHost } from './CanvasHost'
-import { Foot, Group, Heading, Hint, Tiles } from './parts'
+import { DABS, Foot, Group, Heading, Hint, Tiles } from './parts'
 import { SliderRow } from './SliderRow'
 import { useT } from './t'
 
@@ -57,13 +57,13 @@ export function CropPanel() {
         </Foot>
       </Group>
       <Group>
-        <Heading id={ids + 'g'}>{t('h.guides')}</Heading>
+        <Heading id={ids + 'g'} className={DABS[1]}>{t('h.guides')}</Heading>
         <Segmented aria-labelledby={ids + 'g'} data-testid="overlays" value={app.overlay} onValueChange={(k) => actions.setOverlay(k as OverlayKey)} onReselect={(k) => actions.setOverlay(k as OverlayKey)}>
           {OVERLAYS.map((k) => <SegmentedItem key={k} value={k}>{t(('ov.' + k) as Key)}</SegmentedItem>)}
         </Segmented>
       </Group>
       <Group>
-        <Heading>{t('h.crops')}</Heading>
+        <Heading className={DABS[2]}>{t('h.crops')}</Heading>
         <Tiles data-testid="crops">
           {app.crops.map((s) => (
             <Tile key={s.key} data-k={s.key} label={s.key === 'full' || s.key === 'tight' ? t(('cr.' + s.key) as Key) : s.key} pressed={s.selected} onPressedChange={() => actions.pickCrop(s)}>
