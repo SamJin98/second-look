@@ -59,10 +59,10 @@ function Slider({ className, value, min = -100, max = 100, step = 1, track, onVa
       aria-labelledby={undefined}
     >
       {/* A vertical swipe that starts here scrolls the page. The library sets touch-action: none inline, hence the ! */}
-      <SliderControl className="relative flex h-6 w-full cursor-pointer touch-pan-y! items-center px-[7px] max-desk:h-8 data-disabled:cursor-default">
-        <span aria-hidden="true" className={cn("absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-[2px]", track ? TRACKS[track] : "bg-border")}>
+      <SliderControl className="relative flex h-6 w-full cursor-pointer touch-pan-y! items-center px-2 max-desk:h-8 data-disabled:cursor-default">
+        <span aria-hidden="true" className={cn("absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-full", track ? cn("h-[7px] border border-rule-strong", TRACKS[track]) : "h-0.5 bg-rule-strong forced-color-adjust-none forced-colors:bg-[CanvasText]")}>
           {!track && (
-            <span className="absolute inset-y-0 rounded-[2px] bg-primary" style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }} />
+            <span className="absolute -inset-y-[1.5px] rounded-full bg-primary forced-colors:bg-[Highlight]" style={{ left: `${Math.min(zero, at)}%`, width: `${Math.abs(at - zero)}%` }} />
           )}
         </span>
         {/* the thumb travels between the rail's ends without overhanging them, like a native range input */}
@@ -70,7 +70,7 @@ function Slider({ className, value, min = -100, max = 100, step = 1, track, onVa
           <SliderThumb
             aria-label={label}
             aria-labelledby={labelledby}
-            className="block size-3.5 rounded-full border-2 border-card bg-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            className="block size-4 rounded-full border-2 border-foreground bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-card"
           />
         </SliderTrack>
       </SliderControl>

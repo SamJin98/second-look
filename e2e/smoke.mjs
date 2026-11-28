@@ -246,9 +246,9 @@ try {
   /* ---------- day / night ---------- */
   console.log('theme')
   const bg = () => st(page, () => [document.documentElement.classList.contains('dark'), getComputedStyle(document.body).backgroundColor, getComputedStyle(document.documentElement).colorScheme])
-  eq('the page starts in the light theme of the system', await bg(), [false, 'rgb(230, 233, 233)', 'light'])
+  eq('the page starts in the light theme of the system', await bg(), [false, 'rgb(226, 217, 200)', 'light'])
   await page.getByRole('button', { name: '切换日间/夜间' }).click()
-  eq('the day/night button switches to the dark theme', await bg(), [true, 'rgb(34, 37, 38)', 'dark'])
+  eq('the day/night button switches to the dark theme', await bg(), [true, 'rgb(18, 26, 46)', 'dark'])
   eq('the choice is remembered', await st(page, () => localStorage.getItem('sl-theme')), 'dark')
   await page.reload(); await page.waitForFunction(() => window.__secondLook?.state.photos[0]?.base); await settle(page)
   eq('after a reload the language and theme are kept', await st(page, () => [document.documentElement.lang, document.documentElement.classList.contains('dark'), document.querySelector('[role=tab]').textContent]), ['zh-CN', true, '诊断'])
@@ -339,7 +339,7 @@ try {
   check('arrow keys moved the 1:1 crop', Math.abs((await photo(page)).crop.x - (built - 0.02)) < 1e-9)
   await settle(page)
   eq('each key on the crop box is announced with its size and place', await st(page, () => document.querySelector('[data-ui-sdk-announcer][aria-live=polite]').textContent), `Crop 1536 by 1536 pixels, at ${Math.round((built - 0.02) * 2048)}, 0`)
-  eq('the focused crop box shows a ring', await view(page).evaluate((c) => [c.matches(':focus-visible'), getComputedStyle(c).outlineStyle, getComputedStyle(c).outlineWidth, getComputedStyle(c).outlineColor]), [true, 'solid', '2px', 'rgb(27, 33, 35)'])
+  eq('the focused crop box shows a ring', await view(page).evaluate((c) => [c.matches(':focus-visible'), getComputedStyle(c).outlineStyle, getComputedStyle(c).outlineWidth, getComputedStyle(c).outlineColor]), [true, 'solid', '2px', 'rgb(22, 19, 15)'])
   await page.getByRole('radio', { name: '1:1', exact: true }).focus(); await page.keyboard.press('Enter'); await settle(page)
   eq('Enter on the chosen shape builds its crop again', (await photo(page)).crop.x, built)
   await page.getByRole('button', { name: 'Reset crop', exact: true }).click(); await settle(page)
@@ -355,7 +355,7 @@ try {
   await page.getByRole('button', { name: 'Reset color', exact: true }).click(); await settle(page)
   const natural = page.getByRole('button', { name: 'Natural', exact: true })
   await natural.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await settle(page)
-  eq('keyboard focus shows on the pressed style tile', await natural.evaluate((b) => [b.getAttribute('aria-pressed'), b.matches(':focus-visible'), getComputedStyle(b.firstElementChild).outlineColor]), ['true', true, 'rgb(27, 33, 35)'])
+  eq('keyboard focus shows on the pressed style tile', await natural.evaluate((b) => [b.getAttribute('aria-pressed'), b.matches(':focus-visible'), getComputedStyle(b.firstElementChild).outlineColor]), ['true', true, 'rgb(22, 19, 15)'])
 
   console.log('scroll position of a tab')
   const pane = page.getByRole('tabpanel')
@@ -384,7 +384,7 @@ try {
   const early = await night.newPage()
   await early.route('**/assets/*.js', async (r) => { await new Promise((res) => setTimeout(res, 1200)); await r.continue() })
   await early.goto(base, { waitUntil: 'commit' }); await early.waitForFunction(() => document.body && document.styleSheets.length > 0); await settle(early, 300)
-  eq('the dark theme is there before the script has loaded', await st(early, () => [!!window.__secondLook, document.documentElement.classList.contains('dark'), getComputedStyle(document.body).backgroundColor]), [false, true, 'rgb(34, 37, 38)'])
+  eq('the dark theme is there before the script has loaded', await st(early, () => [!!window.__secondLook, document.documentElement.classList.contains('dark'), getComputedStyle(document.body).backgroundColor]), [false, true, 'rgb(18, 26, 46)'])
   await night.close()
 
   console.log('touch')

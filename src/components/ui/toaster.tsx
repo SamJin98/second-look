@@ -26,7 +26,7 @@ function Toaster({ label }: { label: string }) {
       {() => (
         <Toast
           render={(props) => <li {...props} tabIndex={-1} />}
-          className="max-w-full rounded-[6px] bg-scope px-3.5 py-1.5 text-center text-scope-foreground data-ending-style:hidden"
+          className="max-w-full rounded-[18px] border border-[#afaba3] bg-ink px-4 py-1.5 text-center font-semibold text-paper data-ending-style:hidden"
         >
           <ToastTitle />
         </Toast>

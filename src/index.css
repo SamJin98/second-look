@@ -3,9 +3,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/martian-mono/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -16,12 +15,16 @@
   --text-xs--line-height: 1.5;
   --text-sm--line-height: 1.5;
   --text-base--line-height: 1.5;
+  /* the weights of the display face: regular text a touch heavy, labels and headings heavier still */
+  --font-weight-normal: 420;
+  --font-weight-medium: 520;
+  --font-weight-semibold: 620;
+  --font-weight-bold: 740;
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -46,66 +49,202 @@
   --color-ok: var(--ok);
   --color-tip: var(--tip);
   --color-warn: var(--warn);
+  --color-band: var(--band);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sun: var(--sun);
+  --color-sun-pale: var(--sun-pale);
+  --color-stamp: var(--stamp);
+  --color-sage: var(--sage);
+  --color-forest: var(--forest);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Neutral gray surround, so color judgments on the photo stay honest. Teal is the only accent. */
+/* Morning: paint on warm paper, drawn in near-black ink. Forest marks what is chosen, the sun marks the next step.
+   The mat around the photo and the histogram ground stay neutral gray, so color judgments on the photo stay honest. */
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: #e6e9e9;
-  --foreground: #1b2123;
-  --card: #f4f6f6;
-  --card-foreground: #1b2123;
-  --popover: #ffffff;
-  --popover-foreground: #1b2123;
-  --primary: #0a7c84;
-  --primary-foreground: #ffffff;
-  --secondary: #ffffff;
-  --secondary-foreground: #1b2123;
-  --muted: #dde2e2;
-  --muted-foreground: #586366;
-  --accent: #e3e8e8;
-  --accent-foreground: #1b2123;
-  --destructive: #b23a2c;
-  --border: #cdd3d3;
-  --input: #cdd3d3;
-  --ring: #0a7c84;
+  --radius: 0.625rem;
+  --ink: #16130f;
+  --paper: #f1ece2;
+  --sun: #fbb927;
+  --sun-pale: #fbcf5b;
+  --stamp: #b4532a;
+  --sage: #a6b96c;
+  --forest: #1e5141;
+  --ground: url('./assets/paint/ground.webp');
+  --paper-tile: url('./assets/paint/paper.webp');
+  --daub: url('./assets/paint/daub.webp');
+  --edge: url('./assets/paint/edge.svg');
+  --stroke: url('./assets/paint/stroke.svg');
+  --motif: url('./assets/paint/motif.webp');
+  --background: #e2d9c8;
+  --foreground: #16130f;
+  --band: #f1ece2;
+  --card: #fbf6ea;
+  --card-foreground: #16130f;
+  --popover: #fbf6ea;
+  --popover-foreground: #16130f;
+  --primary: #1e5141;
+  --primary-foreground: #fbf6ea;
+  --secondary: #fbf6ea;
+  --secondary-foreground: #16130f;
+  --muted: #e2d9c8;
+  --muted-foreground: #4d524a;
+  --accent: #f3e7cf;
+  --accent-foreground: #16130f;
+  --destructive: #a8431f;
+  /* the rules are the ink at 16% and 85% over the card, mixed here: a see-through line costs more to paint */
+  --border: #d6d2c7;
+  --rule-strong: #38342f;
+  --input: #38342f;
+  --ring: #16130f;
   --stage: #c4c4c4;
   --scope: #17191a;
   --scope-foreground: #e9eded;
-  --ok: #2a7a4b;
-  --tip: #9a5b00;
-  --warn: #b23a2c;
+  --ok: #1e5141;
+  --tip: #85540a;
+  --warn: #a8431f;
 }
 
+/* Night: the same paint on deep navy, drawn in cream. */
 .dark {
-  --background: #222526;
-  --foreground: #e9eded;
-  --card: #2a2e2f;
-  --card-foreground: #e9eded;
-  --popover: #33383a;
-  --popover-foreground: #e9eded;
-  --primary: #45c6c1;
-  --primary-foreground: #062b2b;
-  --secondary: #33383a;
-  --secondary-foreground: #e9eded;
-  --muted: #3a4042;
-  --muted-foreground: #9ba6a8;
-  --accent: #363b3d;
-  --accent-foreground: #e9eded;
-  --destructive: #f27f70;
-  --border: #3f4648;
-  --input: #3f4648;
-  --ring: #45c6c1;
-  --stage: #161718;
-  --ok: #6fd09a;
-  --tip: #f0b450;
-  --warn: #f27f70;
   color-scheme: dark;
+  --ground: url('./assets/paint/ground-night.webp');
+  --paper-tile: url('./assets/paint/paper-night.webp');
+  --background: #121a2e;
+  --foreground: #efe8dc;
+  --band: #1b2a50;
+  --card: #18223f;
+  --card-foreground: #efe8dc;
+  --popover: #1b2a50;
+  --popover-foreground: #efe8dc;
+  --primary: #a6b96c;
+  --primary-foreground: #121a2e;
+  --secondary: #18223f;
+  --secondary-foreground: #efe8dc;
+  --muted: #1b2a50;
+  --muted-foreground: #b9b6c4;
+  --accent: #26365f;
+  --accent-foreground: #efe8dc;
+  --destructive: #f39a7b;
+  --border: #3b4258;
+  --rule-strong: #b2b0b4;
+  --input: #b2b0b4;
+  --ring: #efe8dc;
+  --stage: #161718;
+  --stamp: #d06a3c;
+  --ok: #a6b96c;
+  --tip: #fbcf5b;
+  --warn: #f39a7b;
+}
+
+/* Thick paint on a small thing: a tile of brush relief over its flat color. The large grounds do not blend:
+   their tiles already carry the color. */
+@utility paint {
+  background-image: var(--daub);
+  background-size: 160px;
+  background-blend-mode: soft-light;
+}
+
+/* A band of paper across the page whose lower edge was left by a brush. It reaches through the page's side padding. */
+@utility band {
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: calc(-1 * var(--gutter-l, 0px));
+    right: calc(-1 * var(--gutter-r, 0px));
+    background-color: var(--band);
+    background-image: var(--paper-tile);
+    background-size: 256px;
+    pointer-events: none;
+    @media (forced-colors: active) {
+      background-image: none;
+    }
+  }
+  &::before {
+    top: 0;
+    bottom: 0;
+  }
+  &::after {
+    top: calc(100% - 1px);
+    height: 11px;
+    -webkit-mask: var(--edge) 0 100% / 1200px 100% repeat-x;
+    mask: var(--edge) 0 100% / 1200px 100% repeat-x;
+  }
+}
+
+/* The small uppercase label over a group of controls, led by a dab of paint. Chinese is neither tracked nor cased. */
+@utility label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  &:lang(zh) {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+}
+@utility dab {
+  &::before {
+    content: '';
+    flex: none;
+    width: 13px;
+    height: 9px;
+    border-radius: 55% 45% 60% 40% / 60% 50% 50% 40%;
+    rotate: -8deg;
+    background-color: var(--dab, var(--sun));
+    background-image: var(--daub);
+    background-size: 80px;
+    background-blend-mode: soft-light;
+  }
+}
+
+/* Headings in the display weight sit tight. Chinese keeps its own spacing. */
+@utility tight {
+  letter-spacing: -0.03em;
+  &:lang(zh) {
+    letter-spacing: 0;
+  }
+}
+
+/* One short brush mark under the chosen tab. */
+@utility brush {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: min(64px, 70%);
+    height: 6px;
+    translate: -50% 0;
+    background-color: var(--primary);
+    -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+    mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+    opacity: 0;
+  }
+  &[data-selected]::after {
+    opacity: 1;
+  }
+  @media (forced-colors: active) {
+    &::after {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
 }
 
 @layer base {
@@ -133,7 +272,32 @@
       scroll-padding-top: calc(max(44svh, 230px) + 16px + env(safe-area-inset-top, 0px));
     }
   }
+  /* Chinese is drawn by the system's fonts, which come in standard weights only: 420 would be matched to Medium
+     on one system and 740 to Black on another. */
+  :root:lang(zh) {
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+  }
   body {
-    @apply bg-background text-foreground font-sans text-sm/normal antialiased;
+    @apply bg-background text-foreground font-sans text-sm/normal font-normal antialiased;
+    background-image: var(--ground);
+    background-size: 640px;
+  }
+  /* the tiles carry their own color, which a forced palette cannot replace */
+  @media (forced-colors: active) {
+    body {
+      background-image: none;
+    }
+  }
+  b,
+  strong {
+    font-weight: var(--font-weight-semibold);
+  }
+  /* figures: the narrow cut of the mono face, and no ligatures to look up while a number changes */
+  .font-mono {
+    font-stretch: 82%;
+    font-variant-ligatures: none;
   }
 }

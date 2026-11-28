@@ -6,7 +6,7 @@ import { ChevronRightIcon } from "lucide-react"
 function Fold({ title, open, onOpenChange, children }: { title: string; open: boolean; onOpenChange: (open: boolean) => void; children: React.ReactNode }) {
   return (
     <Root open={open} onOpenChange={(v) => onOpenChange(v)}>
-      <CollapsibleTrigger className="group flex cursor-pointer items-center gap-1 text-xs font-semibold tracking-[0.08em] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <CollapsibleTrigger className="group label cursor-pointer gap-1 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <ChevronRightIcon aria-hidden="true" className="size-3.5 group-data-open:rotate-90 motion-safe:transition-transform rtl:rotate-180" />
         {title}
       </CollapsibleTrigger>

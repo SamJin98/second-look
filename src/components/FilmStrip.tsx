@@ -22,14 +22,14 @@ export function FilmStrip() {
     <section className="flex min-w-0 items-center gap-2.5 pt-2.5 [grid-area:strip] max-desk:flex-wrap">
       <FileInputTrigger
         controller={filePicker}
-        className="grid h-16 w-[86px] flex-none cursor-pointer place-items-center rounded-[6px] border-[1.5px] border-dashed border-muted-foreground text-center text-xs leading-[1.3] outline-none hover:border-primary hover:text-primary focus-visible:border-primary focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors"
+        className="grid h-16 w-[86px] flex-none cursor-pointer place-items-center rounded-lg border-[1.5px] border-dashed border-rule-strong text-center text-xs leading-[1.3] font-semibold outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:transition-colors"
       >
         <span>
           <strong aria-hidden="true" className="block text-xl leading-none font-normal">＋</strong>
           <span>{t('add')}</span>
         </span>
       </FileInputTrigger>
-      <div ref={box} className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-[3px] [scrollbar-width:thin]">
+      <div ref={box} className="-m-0.5 flex min-w-0 flex-1 gap-2 overflow-x-auto p-[5px] [scrollbar-width:thin]">
         {app.photos.map((ph, i) => {
           const name = ph.sample ? t('sampleName') : ph.name
           return (
@@ -42,10 +42,10 @@ export function FilmStrip() {
               aria-current={i === app.cur}
               aria-busy={ph.busy || undefined}
               onClick={() => { void actions.select(i) }}
-              className="relative h-16 w-[86px] flex-none overflow-hidden rounded-[5px] bg-stage outline-2 outline-offset-1 outline-solid outline-transparent focus-visible:ring-0 focus-visible:outline-foreground aria-busy:opacity-55 aria-[current=true]:outline-primary aria-[current=true]:focus-visible:outline-foreground motion-safe:transition-[outline-color]"
+              className="relative h-16 w-[86px] flex-none overflow-hidden rounded-[6px] bg-stage outline-2 outline-offset-1 outline-solid outline-transparent focus-visible:ring-0 focus-visible:outline-foreground aria-busy:opacity-55 aria-[current=true]:outline-primary aria-[current=true]:focus-visible:outline-4 aria-[current=true]:focus-visible:outline-foreground motion-safe:transition-[outline-color]"
             >
               <CanvasHost canvas={ph.thumb} className="block size-full [&>canvas]:block [&>canvas]:size-full" />
-              {ph.sample && <span className="absolute bottom-[3px] left-[3px] rounded-[3px] bg-scope px-[5px] text-[10px] leading-normal text-scope-foreground">{t('sample')}</span>}
+              {ph.sample && <span className="absolute bottom-[3px] left-[3px] rounded-full bg-ink px-[6px] text-[10px] leading-normal font-semibold text-paper">{t('sample')}</span>}
             </Button>
           )
         })}

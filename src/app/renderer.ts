@@ -139,7 +139,7 @@ function paintCrop(ph: Photo, c: CanvasRenderingContext2D): void {
   const B = curAn(ph)?.subject.box
   if (B) { /* the subject the crops are built around; tap the photo to move it */
     const sb = (): void => c.rect(dest.x + B.x0 * dest.w, dest.y + B.y0 * dest.h, (B.x1 - B.x0) * dest.w, (B.y1 - B.y0) * dest.h)
-    c.setLineDash([5 * d, 4 * d]); line(sb, 3, 'rgba(0,0,0,0.35)'); line(sb, 1.5, '#ffd24a'); c.setLineDash([])
+    c.setLineDash([5 * d, 4 * d]); line(sb, 3, 'rgba(0,0,0,0.35)'); line(sb, 1.5, '#fbb927'); c.setLineDash([])
   }
   line(() => c.rect(r.x, r.y, r.w, r.h), 3, 'rgba(0,0,0,0.4)'); line(() => c.rect(r.x, r.y, r.w, r.h), 1.5, '#fff')
   const L = Math.min(22 * d, r.w / 3, r.h / 3)

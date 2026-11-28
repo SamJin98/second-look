@@ -40,7 +40,7 @@ function SegmentedItem({ className, ...props }: React.ComponentProps<typeof Item
   return (
     <Item
       className={cn(
-        "cursor-pointer rounded-full border border-border bg-transparent px-[11px] py-[3px] text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card data-checked:border-foreground data-checked:bg-foreground data-checked:text-background motion-safe:transition-colors",
+        "cursor-pointer rounded-full border border-rule-strong bg-transparent px-[11px] py-[3px] text-[13px] outline-none hover:bg-accent data-checked:hover:bg-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card data-checked:border-foreground data-checked:bg-foreground data-checked:font-semibold data-checked:text-background motion-safe:transition-colors",
         className as string
       )}
       {...props}

@@ -20,12 +20,13 @@ const Moon = () => (
 
 const EDITS: readonly Topic[] = ['crop', 'adjust']
 
-/* its own component: the size follows the crop box while it is dragged, and nothing else in the header does */
+/* its own component: the size follows the crop box while it is dragged, and nothing else in the header does.
+   In one column it is its own layer too: there it sits on the band's brushed edge, which would be painted again with every number. */
 function Sizes() {
   const { ph } = useT(EDITS)
   if (!ph) return null
   const size = outSize(ph.w, ph.h, ph.angle, ph.crop)
-  return <span data-testid="sizes">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
+  return <span data-testid="sizes" className="max-desk:will-change-transform">{`${ph.w}×${ph.h} → ${size[0]}×${size[1]}`}</span>
 }
 
 export function Header() {
@@ -34,16 +35,16 @@ export function Header() {
   const busy = !!app.saving, s = app.saving
   const name = ph ? (ph.sample ? t('sampleName') : ph.name) : ''
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 [grid-area:bar] max-desk:py-2">
-      <div className="flex items-baseline gap-2 whitespace-nowrap">
-        <span className="font-display text-2xl leading-none font-semibold tracking-[-0.01em] italic max-desk:text-[21px]">Second Look</span>
-        {app.lang === 'zh' && <span className="font-semibold tracking-[0.14em] text-muted-foreground">第二眼</span>}
+    <header className="band mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 [grid-area:bar] max-desk:gap-x-3 max-desk:py-2">
+      <div className="flex items-baseline gap-2 whitespace-nowrap [--dab:var(--sun)]">
+        <span className="dab flex items-center gap-2 text-[23px] leading-none font-[740] tracking-[-0.032em] before:h-[15px]! before:w-[17px]! max-desk:text-[21px] max-[380px]:before:hidden">Second Look</span>
+        {app.lang === 'zh' && <span className="font-semibold text-muted-foreground">第二眼</span>}
       </div>
       {/* the name gives way, the sizes stay */}
-      <div className="flex min-w-0 flex-[1_1_160px] items-baseline overflow-hidden font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums max-desk:order-3 max-desk:basis-full">
+      <div className="flex min-w-0 flex-[1_1_160px] items-baseline overflow-hidden font-mono text-[11px] whitespace-nowrap text-muted-foreground tabular-nums max-desk:order-3 max-desk:basis-full">
         {ph && (
           <>
-            <b title={name} className="mr-2.5 min-w-0 overflow-hidden font-sans text-[13px] font-medium text-ellipsis text-foreground">{name}</b>
+            <b title={name} className="mr-2.5 min-w-0 overflow-hidden font-sans text-[13px] font-semibold font-stretch-normal text-ellipsis text-foreground">{name}</b>
             <Sizes />
           </>
         )}

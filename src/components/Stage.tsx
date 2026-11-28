@@ -36,7 +36,7 @@ export function Stage() {
   return (
     <main
       ref={stage}
-      className="relative min-h-60 overflow-hidden rounded-lg bg-stage [anchor-name:--stage] [grid-area:stage] max-desk:sticky max-desk:top-[env(safe-area-inset-top,0px)] max-desk:z-5 max-desk:h-[44svh] max-desk:min-h-[230px] max-desk:flex-none max-desk:shadow-[0_0_0_8px_var(--background)]"
+      className="relative min-h-60 overflow-hidden rounded-lg bg-stage shadow-[0_0_0_1px_var(--rule-strong)] [anchor-name:--stage] [grid-area:stage] max-desk:sticky max-desk:top-[env(safe-area-inset-top,0px)] max-desk:z-5 max-desk:h-[44svh] max-desk:min-h-[230px] max-desk:flex-none max-desk:shadow-[0_0_0_1px_var(--rule-strong),0_0_0_8px_var(--background)]"
     >
       {/* Not the library's Image Cropper: that crops an <img> in whole pixels, and this box lies on a canvas turned
           by any angle and must drag as on the original page. Rings here use the text color: the accent is under 3:1. */}
@@ -55,16 +55,16 @@ export function Stage() {
         size="none"
         {...hold}
         className={cn(
-          'absolute bottom-2.5 left-2.5 touch-none rounded-full px-3.5 py-1.5 leading-normal [-webkit-touch-callout:none] focus-visible:ring-foreground focus-visible:ring-offset-stage active:bg-scope-foreground active:text-scope',
-          app.compare ? 'bg-scope-foreground text-scope' : 'bg-scope text-scope-foreground',
+          'absolute bottom-2.5 left-2.5 touch-none rounded-full px-3.5 py-1.5 leading-normal [-webkit-touch-callout:none] border border-[#afaba3] font-semibold tracking-[-0.01em] [&:lang(zh)]:tracking-normal focus-visible:ring-foreground focus-visible:ring-offset-stage active:bg-paper active:text-ink',
+          app.compare ? 'bg-paper text-ink' : 'bg-ink text-paper',
           crop && 'hidden',
         )}
       >
         {t('compare')}
       </Button>
       {app.empty && !app.photos.length && (
-        <FileInputTrigger controller={filePicker} className="absolute inset-0 grid cursor-pointer place-content-center justify-items-center gap-1.5 text-base outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground focus-visible:outline-solid">
-          <strong aria-hidden="true" className="text-[40px] leading-none font-light">＋</strong>
+        <FileInputTrigger controller={filePicker} className="absolute inset-0 grid cursor-pointer place-content-center justify-items-center gap-1.5 text-lg font-bold tight outline-none before:mb-1 before:size-32 before:bg-(image:--motif) before:bg-contain before:bg-no-repeat before:content-[''] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground focus-visible:outline-solid">
+          <strong aria-hidden="true" className="text-[34px] leading-none font-normal">＋</strong>
           <span>{t('add')}</span>
         </FileInputTrigger>
       )}
@@ -85,7 +85,7 @@ export function Stage() {
         <FileInputDropzone
           target="document"
           pasteTarget="document"
-          className="pointer-events-none absolute inset-2 hidden place-items-center rounded-lg border-2 border-dashed border-primary bg-stage/80 text-base font-semibold data-dragging:grid"
+          className={cn('pointer-events-none absolute inset-2 hidden place-items-center rounded-lg border-2 border-dashed border-foreground text-base font-bold data-dragging:grid', app.photos.length ? 'bg-stage/85' : 'bg-stage')}
         >
           {t('drop')}
         </FileInputDropzone>
