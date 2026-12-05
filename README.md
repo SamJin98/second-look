@@ -3,6 +3,8 @@
 A second opinion on your photos, for people who do not know how to grade or crop.
 给照片一个第二意见：帮新手调色和裁剪的网页。
 
+**https://secondlook.samjin98.dev**
+
 - **Front end only / 纯前端**: a static site built with Vite, plus one sample photo. No backend, no model.
 - **Nothing is uploaded / 不上传**: photos are processed in the browser with Canvas and never leave it. The deployed site counts page views with Vercel Web Analytics (no cookies); that is the only network call the page makes.
 - **Rule based / 基于规则**: every suggestion comes from a fixed rule and has its own switch.
