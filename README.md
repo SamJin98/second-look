@@ -4,7 +4,7 @@ A second opinion on your photos, for people who do not know how to grade or crop
 给照片一个第二意见：帮新手调色和裁剪的网页。
 
 - **Front end only / 纯前端**: a static site built with Vite, plus one sample photo. No backend, no model.
-- **Nothing is uploaded / 不上传**: photos are processed in the browser with Canvas. The page makes no network call of its own.
+- **Nothing is uploaded / 不上传**: photos are processed in the browser with Canvas and never leave it. The deployed site counts page views with Vercel Web Analytics (no cookies); that is the only network call the page makes.
 - **Rule based / 基于规则**: every suggestion comes from a fixed rule and has its own switch.
 - 中文 / English, day / night.
 
@@ -101,4 +101,4 @@ The sample is fetched as `/sample.jpg`, so open the site over http (`npm run dev
 
 ## Deploy
 
-`dist/` is a static site and can be hosted anywhere. This repository deploys to Vercel on every push to `main` (`vercel.json`: `npm run build`, output `dist`).
+`dist/` is a static site and can be hosted anywhere. This repository deploys to Vercel on every push to `main` (`vercel.json`: `npm run build`, output `dist`). Page views are counted by `@vercel/analytics`, injected in `src/main.tsx` on the deployed site only; it needs Web Analytics enabled for the project in the Vercel dashboard.
